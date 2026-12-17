@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import FrozenInstanceError
 from examples.agenda import Sessao, conflito
 
 
@@ -18,9 +19,16 @@ class TestAgenda(unittest.TestCase):
                 Sessao(*dados)
 
     def test_tipos(self):
-        for inicio in [True, "0", 0.5]:
-            with self.assertRaises(TypeError):
-                Sessao(inicio, 60)
+        for valor in [True, "0", 0.5]:
+            for dados in [(valor, 60), (0, valor)]:
+                with self.subTest(dados=dados), self.assertRaises(TypeError):
+                    Sessao(*dados)
+
+    def test_imutavel(self):
+        # Alterar depois de criar contornaria a validação.
+        sessao = Sessao(540, 600)
+        with self.assertRaises(FrozenInstanceError):
+            sessao.fim = 2000
 
     def test_oraculo(self):
         # Uma implementação independente enumera os minutos ocupados.

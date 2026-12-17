@@ -6,7 +6,12 @@ Como saber se uma sugestão de IA preserva uma regra de negócio? Neste laborat�
 
 Uma palestra termina às 10h. A próxima começa às 10h. Há conflito? O auditório fica livre no minuto de término, então a resposta é **não**.
 
-1. Leia o [contrato](CLAUDE.md) e peça a um assistente que implemente a regra sem ver a solução.
+1. Leia o [contrato](contracts/01-agenda.md). Copie só ele para uma pasta vazia, fora deste repositório, e abra o assistente nela. Assim ele implementa a regra sem ver a solução. A partir da raiz:
+
+   ```sh
+   mkdir ../exercicio-01 && cp contracts/01-agenda.md ../exercicio-01/CLAUDE.md
+   ```
+
 2. Antes de aceitar a resposta, use o [roteiro de revisão](agents/revisor.md). Procure um contraexemplo para a comparação com `<=`.
 3. Compare com a [implementação de referência](examples/agenda.py) e execute os [testes](tests/test_agenda.py).
 
