@@ -1,0 +1,11 @@
+{
+  "arquivo": "solucao/cupom.py",
+  "mutantes": [
+    {"nome": "proposta que ignora o pedido mínimo", "de": "total < MINIMO", "para": "False"},
+    {"nome": "mínimo exclusivo", "de": "total < MINIMO", "para": "total <= MINIMO"},
+    {"nome": "desconto sem arredondar para baixo", "de": "total * 10 // 100", "para": "round(total * 10 / 100)"},
+    {"nome": "desconto de 15%", "de": "total * 10 // 100", "para": "total * 15 // 100"},
+    {"nome": "aceita o código em minúsculas", "de": "codigo != CODIGO", "para": "codigo.upper() != CODIGO"},
+    {"nome": "aceita booleano", "de": "type(total) is not int", "para": "not isinstance(total, int)"}
+  ]
+}

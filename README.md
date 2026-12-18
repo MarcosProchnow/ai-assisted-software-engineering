@@ -52,6 +52,6 @@ Steps that need an AI assistant are separate from steps that run and validate co
 
 ## Status
 
-Foundation phase. One case is available: [the minute that does not exist](labs/07-quando-a-ia-erra/casos/01-minuto-de-fronteira/README.md). The other labs are planned.
+Phase 1 in progress. [LAB 07](labs/07-quando-a-ia-erra/README.md) has 8 cases, all didactic simulations. The other labs are planned.
 
 [Professor Prochnow on YouTube](https://www.youtube.com/@ProfessorProchnowTI) · [MIT License](LICENSE)

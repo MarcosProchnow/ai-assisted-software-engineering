@@ -1,0 +1,9 @@
+{
+  "arquivo": "solucao/sala.py",
+  "mutantes": [
+    {"nome": "proposta sem trava (verifica e reserva sem exclusão mútua)", "de": "self._trava = threading.Lock()", "para": "self._trava = __import__('contextlib').nullcontext()"},
+    {"nome": "deixa passar uma reserva além do limite", "de": "<= 0", "para": "< 0"},
+    {"nome": "aceita booleano como número de vagas", "de": "type(vagas) is not int", "para": "not isinstance(vagas, int)"},
+    {"nome": "aceita vagas negativas", "de": "if vagas < 0:", "para": "if False:"}
+  ]
+}

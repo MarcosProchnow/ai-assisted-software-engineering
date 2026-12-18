@@ -1,0 +1,9 @@
+{
+  "arquivo": "solucao/dias_uteis.py",
+  "mutantes": [
+    {"nome": "proposta que chama um método inexistente", "de": "dias = {4: 3, 5: 2}.get(data.weekday(), 1)\n    return data + timedelta(days=dias)", "para": "return data.add_business_days(1)"},
+    {"nome": "sábado leva ao domingo", "de": "{4: 3, 5: 2}", "para": "{4: 3}"},
+    {"nome": "sexta leva ao sábado", "de": "{4: 3, 5: 2}", "para": "{5: 2}"},
+    {"nome": "aceita datetime", "de": "type(data) is not date", "para": "not isinstance(data, date)"}
+  ]
+}

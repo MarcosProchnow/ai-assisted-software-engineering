@@ -52,6 +52,6 @@ As etapas que exigem um assistente de IA ficam separadas das que executam e vali
 
 ## Estado
 
-Fase de fundação. Há um caso disponível: [o minuto que não existe](labs/07-quando-a-ia-erra/casos/01-minuto-de-fronteira/README.md). Os demais laboratórios estão planejados.
+Fase 1 em andamento. O [LAB 07](labs/07-quando-a-ia-erra/README.md) tem 8 casos, todos simulações didáticas. Os demais laboratórios estão planejados.
 
 [Professor Prochnow no YouTube](https://www.youtube.com/@ProfessorProchnowTI) · [Licença MIT](LICENSE)

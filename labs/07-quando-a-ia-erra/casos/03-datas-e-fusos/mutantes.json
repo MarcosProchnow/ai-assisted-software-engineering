@@ -1,0 +1,10 @@
+{
+  "arquivo": "solucao/prazo.py",
+  "mutantes": [
+    {"nome": "proposta que descarta o fuso", "de": "return agora > prazo", "para": "return agora.replace(tzinfo=None) > prazo.replace(tzinfo=None)"},
+    {"nome": "venceu no instante exato", "de": "return agora > prazo", "para": "return agora >= prazo"},
+    {"nome": "aceita datetime sem fuso", "de": "valor.tzinfo is None or valor.utcoffset() is None", "para": "False"},
+    {"nome": "aceita date", "de": "not isinstance(valor, datetime)", "para": "False"},
+    {"nome": "compara só a data", "de": "return agora > prazo", "para": "return agora.date() > prazo.date()"}
+  ]
+}
