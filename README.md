@@ -1,34 +1,57 @@
 # AI-Assisted Software Engineering Lab
 
-Como saber se uma sugestão de IA preserva uma regra de negócio? Neste laboratório, cada exercício começa com uma decisão, uma proposta de código e um teste capaz de contradizê-la.
+[Português (Brasil)](README.pt-BR.md)
 
-## 01 · Dois eventos, uma sala
+How do you know whether an AI suggestion preserves a business rule? Each lab here starts with a decision, a code proposal and a test able to contradict it.
 
-Uma palestra termina às 10h. A próxima começa às 10h. Há conflito? O auditório fica livre no minuto de término, então a resposta é **não**.
+The developer stays responsible for technical decisions, business rules, security, maintainability and quality. All examples are original and fictional.
 
-1. Leia o [contrato](contracts/01-agenda.md). Copie só ele para uma pasta vazia, fora deste repositório, e abra o assistente nela. Assim ele implementa a regra sem ver a solução. A partir da raiz:
+Built by Marcos Prochnow, software developer and professor. Claude Code has been part of this professional workflow since August 2026. Lab material is currently written in Portuguese.
 
-   ```sh
-   mkdir ../exercicio-01 && cp contracts/01-agenda.md ../exercicio-01/CLAUDE.md
-   ```
+## Start here
 
-2. Antes de aceitar a resposta, use o [roteiro de revisão](agents/revisor.md). Procure um contraexemplo para a comparação com `<=`.
-3. Compare com a [implementação de referência](examples/agenda.py) e execute os [testes](tests/test_agenda.py).
-
-Com Python 3.10 ou superior, a partir da raiz, sem instalar pacotes ou usar chaves de API:
+Python 3.10 or later. No packages, subscription or API key needed:
 
 ```sh
-python3 -m unittest discover -s tests -v
+python3 tools/run_labs.py
 ```
 
-O último teste compara 6.084 pares de sessões com uma segunda implementação que enumera os minutos ocupados. O espaço reduzido inclui sessões iguais, contidas, adjacentes e parcialmente sobrepostas.
+Then reintroduce known defects and watch the tests catch them:
 
-[Revisão comentada](code-review/01-agenda.md) · [Skill para Claude Code](.claude/skills/revisar/SKILL.md) · [Professor Prochnow](https://www.youtube.com/@ProfessorProchnowTI)
+```sh
+python3 tools/mutation.py
+```
 
-## Próximos experimentos
+## How a lab works
 
-- Comparar duas propostas de refatoração com os mesmos testes.
-- Criar um hook para executar a suíte após uma edição.
-- Consultar a agenda fictícia por uma ferramenta MCP local.
+```mermaid
+flowchart LR
+  A[Problem and contract] --> B[AI proposal]
+  B --> C[Human review]
+  C --> D[Automated tests]
+  D --> E{Evidence holds?}
+  E -- no --> B
+  E -- yes --> F[Recorded decision]
+```
 
-Todos os exemplos usam cenários e dados fictícios.
+Steps that need an AI assistant are separate from steps that run and validate code.
+
+## Navigation
+
+| Document | Content |
+|---|---|
+| [Lab index](labs/README.md) | The 14 labs and their status |
+| [Execution guide](docs/guia-de-execucao.md) | Commands and requirements |
+| [Skills matrix](docs/competencias.md) | What is demonstrated, with evidence |
+| [Quality criteria](docs/qualidade.md) | When a lab is done |
+| [Authenticity policy](docs/autenticidade.md) | Simulated versus real cases |
+| [Agents and Skills](docs/agentes-e-skills.md) | Claude Code configuration |
+| [Roadmap](docs/roadmap.md) | What comes next |
+| [Decisions](docs/decisoes.md) | Who proposed and who decided |
+| [Contributing](CONTRIBUTING.md) | How to propose a lab or a fix |
+
+## Status
+
+Foundation phase. One case is available: [the minute that does not exist](labs/07-quando-a-ia-erra/casos/01-minuto-de-fronteira/README.md). The other labs are planned.
+
+[Professor Prochnow on YouTube](https://www.youtube.com/@ProfessorProchnowTI) · [MIT License](LICENSE)
