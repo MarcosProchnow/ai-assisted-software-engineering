@@ -1,0 +1,11 @@
+{
+  "arquivo": "solucao/desconto.py",
+  "mutantes": [
+    {"nome": "proposta com round() (metade para o par)", "de": "(preco * percentual / 100).quantize(CENTAVO, rounding=ROUND_HALF_UP)", "para": "round(preco * percentual / 100, 2)"},
+    {"nome": "trunca em vez de arredondar", "de": "rounding=ROUND_HALF_UP", "para": "rounding=ROUND_DOWN"},
+    {"nome": "aceita percentual acima de 100", "de": "0 <= percentual <= 100", "para": "0 <= percentual"},
+    {"nome": "aceita int", "de": "type(valor) is not Decimal", "para": "not isinstance(valor, (Decimal, int))"},
+    {"nome": "aceita mais de duas casas", "de": "preco != preco.quantize(CENTAVO)", "para": "False"},
+    {"nome": "aceita preço negativo", "de": "preco < 0 or", "para": "False or"}
+  ]
+}

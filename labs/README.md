@@ -8,7 +8,7 @@
 | 04 | Refatoração assistida por IA | 2 | planejado |
 | 05 | Otimização de SQL | 2 | planejado |
 | 06 | Geração de testes | 1 | planejado |
-| 07 | [Quando a IA erra](07-quando-a-ia-erra/README.md) | 1 | 1 caso disponível |
+| 07 | [Quando a IA erra](07-quando-a-ia-erra/README.md) | 1 | 8 casos disponíveis |
 | 08 | Code review assistido por IA | 3 | planejado |
 | 09 | Engenharia de contexto | 3 | planejado |
 | 10 | Agentes e subagentes | 3 | planejado |

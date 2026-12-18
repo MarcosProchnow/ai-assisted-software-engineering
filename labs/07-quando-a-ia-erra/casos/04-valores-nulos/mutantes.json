@@ -1,0 +1,11 @@
+{
+  "arquivo": "solucao/media.py",
+  "mutantes": [
+    {"nome": "proposta que descarta valores falsos (zero junto com None)", "de": "if nota is None:", "para": "if not nota:"},
+    {"nome": "não trata None", "de": "if nota is None:", "para": "if False:"},
+    {"nome": "sem resultado para lista vazia", "de": "if not lancadas:", "para": "if False:"},
+    {"nome": "divide pelo total de posições", "de": "sum(lancadas) / len(lancadas)", "para": "sum(lancadas) / len(notas)"},
+    {"nome": "aceita booleano", "de": "type(nota) is not int", "para": "not isinstance(nota, int)"},
+    {"nome": "sem limite superior", "de": "0 <= nota <= 100", "para": "0 <= nota"}
+  ]
+}
