@@ -1,0 +1,13 @@
+{
+  "arquivo": "solucao/agenda.py",
+  "mutantes": [
+    {"nome": "<= na comparação", "de": "< min(a.fim", "para": "<= min(a.fim"},
+    {"nome": "valida o tipo só do início", "de": "(self.inicio, self.fim))", "para": "(self.inicio,))"},
+    {"nome": "isinstance aceita bool", "de": "type(t) is not int", "para": "not isinstance(t, int)"},
+    {"nome": "sem limite inferior", "de": "not 0 <= self.inicio < self.fim", "para": "not self.inicio < self.fim"},
+    {"nome": "limite superior 1441", "de": "<= 1440", "para": "<= 1441"},
+    {"nome": "aceita intervalo vazio", "de": "self.inicio < self.fim <=", "para": "self.inicio <= self.fim <="},
+    {"nome": "sessão mutável", "de": "frozen=True", "para": "frozen=False"},
+    {"nome": "só olha o início de a", "de": "max(a.inicio, b.inicio) < min(a.fim, b.fim)", "para": "b.inicio <= a.inicio < b.fim"}
+  ]
+}

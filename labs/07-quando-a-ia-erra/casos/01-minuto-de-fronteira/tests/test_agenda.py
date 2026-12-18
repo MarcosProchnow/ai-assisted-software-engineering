@@ -1,6 +1,6 @@
 import unittest
 from dataclasses import FrozenInstanceError
-from examples.agenda import Sessao, conflito
+from solucao.agenda import Sessao, conflito
 
 
 class TestAgenda(unittest.TestCase):
